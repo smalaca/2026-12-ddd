@@ -3,6 +3,10 @@ package com.smalaca.trainingcenter.opentrainings.domain.trainingoffer;
 import java.util.UUID;
 
 // value object
-class TrainingOfferId {
+public class TrainingOfferId {
     private UUID id;
+
+    public TrainingOfferId(UUID id) {
+        this.id = id;
+    }
 }

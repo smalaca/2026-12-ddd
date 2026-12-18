@@ -1,14 +1,18 @@
 package com.smalaca.trainingcenter.opentrainings.application.trainingoffer;
 
+import com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer.PurchaseOffer;
+import com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer.PurchaseOfferRepository;
 import com.smalaca.trainingcenter.opentrainings.domain.trainingoffer.*;
 
 import java.util.UUID;
 
 public class TrainingOfferApplicationService {
     private final TrainingOfferRepository trainingOfferRepository;
+    private final PurchaseOfferRepository purchaseOfferRepository;
 
-    public TrainingOfferApplicationService(TrainingOfferRepository trainingOfferRepository) {
+    public TrainingOfferApplicationService(TrainingOfferRepository trainingOfferRepository, PurchaseOfferRepository purchaseOfferRepository) {
         this.trainingOfferRepository = trainingOfferRepository;
+        this.purchaseOfferRepository = purchaseOfferRepository;
     }
 
     public void addTrainingOffer(AddTrainingOfferCommand command) {
@@ -24,19 +28,30 @@ public class TrainingOfferApplicationService {
         trainingOfferRepository.save(trainingOffer);
     }
 
-    public void changeDate(UUID id) {
-        TrainingOffer trainingOffer = trainingOfferRepository.findById(id);
+    public void changeDate(UUID trainingOfferId) {
+        TrainingOfferId trainingOfferIdVO = new TrainingOfferId(trainingOfferId);
+        TrainingOffer trainingOffer = trainingOfferRepository.findById(trainingOfferIdVO);
 
         trainingOffer.changeDate();
 
         trainingOfferRepository.save(trainingOffer);
     }
 
-    public void confirmTraining(UUID id) {
-        TrainingOffer trainingOffer = trainingOfferRepository.findById(id);
+    public void confirmTraining(UUID trainingOfferId) {
+        TrainingOfferId trainingOfferIdVO = new TrainingOfferId(trainingOfferId);
+        TrainingOffer trainingOffer = trainingOfferRepository.findById(trainingOfferIdVO);
 
         trainingOffer.confirm();
 
         trainingOfferRepository.save(trainingOffer);
+    }
+
+    public void registerParticipation(UUID trainingOfferId) {
+        TrainingOfferId trainingOfferIdVO = new TrainingOfferId(trainingOfferId);
+        TrainingOffer trainingOffer = trainingOfferRepository.findById(trainingOfferIdVO);
+
+        PurchaseOffer purchaseOffer = new PurchaseOffer();
+
+        purchaseOfferRepository.save(purchaseOffer);
     }
 }
