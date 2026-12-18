@@ -7,9 +7,10 @@ import java.time.LocalDate;
 
 // aggregate root
 public class PurchaseOffer {
-    private final TrainingOfferId trainingOfferId;
-    private final Price price;
-    private final LocalDate registrationDate;
+    private PurchaseOfferId purchaseOfferId;
+    private TrainingOfferId trainingOfferId;
+    private Price price;
+    private LocalDate registrationDate;
 
     private PurchaseOffer(TrainingOfferId trainingOfferId, Price price, LocalDate registrationDate) {
         this.trainingOfferId = trainingOfferId;
