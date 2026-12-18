@@ -4,9 +4,20 @@ import java.math.BigDecimal;
 
 // value object
 public class Price {
+    private static final BigDecimal MINIMAL = new BigDecimal(1000);
+    private static final BigDecimal MAXIMUM = new BigDecimal(20000);
+
     private final BigDecimal price;
 
     public Price(BigDecimal price) {
         this.price = price;
+    }
+
+    public static Price from(BigDecimal price) {
+        if (price.compareTo(MINIMAL) < 0 || price.compareTo(MAXIMUM) > 0) {
+            return new Price(price);
+        }
+
+        throw new PriceException(price);
     }
 }
