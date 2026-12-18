@@ -1,6 +1,7 @@
 package com.smalaca.trainingcenter.trainingcatalogue.domain.idea;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.util.UUID;
@@ -9,6 +10,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "ideas")
 public class Idea {
+    @Id
+    private IdeaId id;
     private IdeaCode ideaCode;
     private String title;
     private String content;
@@ -22,6 +25,6 @@ public class Idea {
     }
 
     public UUID getId() {
-        return null;
+        return id.getId();
     }
 }
