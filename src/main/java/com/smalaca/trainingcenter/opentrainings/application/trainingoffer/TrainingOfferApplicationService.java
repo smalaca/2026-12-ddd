@@ -29,4 +29,12 @@ public class TrainingOfferApplicationService {
 
         trainingOfferRepository.save(trainingOffer);
     }
+
+    public void confirmTraining(UUID id) {
+        TrainingOffer trainingOffer = trainingOfferRepository.findById(id);
+
+        trainingOffer.confirm();
+
+        trainingOfferRepository.save(trainingOffer);
+    }
 }

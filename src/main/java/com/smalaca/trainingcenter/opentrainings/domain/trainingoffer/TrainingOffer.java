@@ -5,4 +5,8 @@ public class TrainingOffer {
     public void changeDate() {
 
     }
+
+    public void confirm() {
+
+    }
 }
