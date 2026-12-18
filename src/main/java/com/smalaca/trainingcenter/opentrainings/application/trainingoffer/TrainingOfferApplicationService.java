@@ -4,6 +4,7 @@ import com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer.PurchaseOff
 import com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer.PurchaseOfferRepository;
 import com.smalaca.trainingcenter.opentrainings.domain.trainingoffer.*;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 public class TrainingOfferApplicationService {
@@ -46,11 +47,11 @@ public class TrainingOfferApplicationService {
         trainingOfferRepository.save(trainingOffer);
     }
 
-    public void registerParticipation(UUID trainingOfferId) {
+    public void registerParticipation(UUID trainingOfferId, LocalDate registrationDate) {
         TrainingOfferId trainingOfferIdVO = new TrainingOfferId(trainingOfferId);
         TrainingOffer trainingOffer = trainingOfferRepository.findById(trainingOfferIdVO);
 
-        PurchaseOffer purchaseOffer = trainingOffer.registerParticipation();
+        PurchaseOffer purchaseOffer = trainingOffer.registerParticipation(registrationDate);
 
         purchaseOfferRepository.save(purchaseOffer);
     }

@@ -3,13 +3,22 @@ package com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer;
 import com.smalaca.trainingcenter.opentrainings.domain.trainingoffer.Price;
 import com.smalaca.trainingcenter.opentrainings.domain.trainingoffer.TrainingOfferId;
 
+import java.time.LocalDate;
+
 // aggregate root
 public class PurchaseOffer {
     private final TrainingOfferId trainingOfferId;
     private final Price price;
+    private final LocalDate registrationDate;
 
-    public PurchaseOffer(TrainingOfferId trainingOfferId, Price price) {
+    private PurchaseOffer(TrainingOfferId trainingOfferId, Price price, LocalDate registrationDate) {
         this.trainingOfferId = trainingOfferId;
         this.price = price;
+        this.registrationDate = registrationDate;
+    }
+
+    // factory
+    public static PurchaseOffer create(TrainingOfferId trainingOfferId, Price price, LocalDate registrationDate) {
+        return new PurchaseOffer(trainingOfferId, price, registrationDate);
     }
 }

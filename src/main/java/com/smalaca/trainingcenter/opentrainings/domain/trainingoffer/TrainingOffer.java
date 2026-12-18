@@ -2,6 +2,8 @@ package com.smalaca.trainingcenter.opentrainings.domain.trainingoffer;
 
 import com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer.PurchaseOffer;
 
+import java.time.LocalDate;
+
 // aggregate root
 public class TrainingOffer {
     private TrainingOfferId trainingOfferId;
@@ -24,7 +26,7 @@ public class TrainingOffer {
     }
 
     // factory
-    public PurchaseOffer registerParticipation() {
-        return new PurchaseOffer(trainingOfferId, price);
+    public PurchaseOffer registerParticipation(LocalDate registrationDate) {
+        return PurchaseOffer.create(trainingOfferId, price, registrationDate);
     }
 }
