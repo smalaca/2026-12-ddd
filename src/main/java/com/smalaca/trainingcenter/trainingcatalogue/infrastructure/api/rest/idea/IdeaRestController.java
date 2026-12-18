@@ -3,10 +3,7 @@ package com.smalaca.trainingcenter.trainingcatalogue.infrastructure.api.rest.ide
 import com.smalaca.trainingcenter.trainingcatalogue.application.idea.IdeaApplicationService;
 import com.smalaca.trainingcenter.trainingcatalogue.query.idea.IdeaReadModel;
 import com.smalaca.trainingcenter.trainingcatalogue.query.idea.QueryService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -21,8 +18,13 @@ public class IdeaRestController {
     }
 
     @PostMapping
-    public UUID registerIdea() {
-        return applicationService.registerIdea();
+    public UUID registerIdea(@RequestBody RegisterIdeaRequest request) {
+        return applicationService.registerIdea(
+                request.title(), request.content(), userIdFromSession());
+    }
+
+    private UUID userIdFromSession() {
+        return null;
     }
 
     @GetMapping("{$id}")

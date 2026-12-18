@@ -9,6 +9,18 @@ import java.util.UUID;
 @Entity
 @Table(name = "ideas")
 public class Idea {
+    private IdeaCode ideaCode;
+    private String title;
+    private String content;
+    private TrainerId trainerId;
+
+    public Idea(IdeaCode ideaCode, String title, String content, TrainerId trainerId) {
+        this.ideaCode = ideaCode;
+        this.title = title;
+        this.content = content;
+        this.trainerId = trainerId;
+    }
+
     public UUID getId() {
         return null;
     }
