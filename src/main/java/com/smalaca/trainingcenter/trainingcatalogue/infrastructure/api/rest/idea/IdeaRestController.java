@@ -15,8 +15,9 @@ public class IdeaRestController {
     private final IdeaApplicationService applicationService;
     private final QueryService queryService;
 
-    public IdeaRestController(IdeaApplicationService applicationService) {
+    public IdeaRestController(IdeaApplicationService applicationService, QueryService queryService) {
         this.applicationService = applicationService;
+        this.queryService = queryService;
     }
 
     @PostMapping
