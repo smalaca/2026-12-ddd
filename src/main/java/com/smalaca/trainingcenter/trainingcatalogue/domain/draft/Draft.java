@@ -5,6 +5,7 @@ import com.smalaca.trainingcenter.trainingcatalogue.domain.trainerid.TrainerId;
 
 // aggregate root
 public class Draft {
+    private TrainingDays trainingDays;
     private DraftId draftId;
     private DraftCode draftCode;
     private IdeaId ideaId;
@@ -24,5 +25,9 @@ public class Draft {
     public static Draft create(IdeaId ideaId, String title, String content, TrainerId trainerId) {
         DraftCode draftCode = DraftCode.from(trainerId);
         return new Draft(draftCode, ideaId, trainerId, title, content);
+    }
+
+    public void prepare(TrainingDays trainingDays) {
+        this.trainingDays = trainingDays;
     }
 }
