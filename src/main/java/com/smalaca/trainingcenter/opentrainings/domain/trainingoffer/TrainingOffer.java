@@ -1,0 +1,5 @@
+package com.smalaca.trainingcenter.opentrainings.domain.trainingoffer;
+
+// aggregate root
+public class TrainingOffer {
+}
