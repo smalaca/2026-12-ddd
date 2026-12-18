@@ -20,6 +20,7 @@ public class PurchaseOffer {
 
     // factory
     public static PurchaseOffer create(TrainingOfferId trainingOfferId, Price price, LocalDate registrationDate) {
+        PurchaseOfferCode purchaseOfferCode = PurchaseOfferCode.create(registrationDate);
         return new PurchaseOffer(trainingOfferId, price, registrationDate);
     }
 }
