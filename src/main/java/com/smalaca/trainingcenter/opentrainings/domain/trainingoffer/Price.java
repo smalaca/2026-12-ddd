@@ -9,7 +9,7 @@ public class Price {
 
     private final BigDecimal price;
 
-    public Price(BigDecimal price) {
+    private Price(BigDecimal price) {
         this.price = price;
     }
 

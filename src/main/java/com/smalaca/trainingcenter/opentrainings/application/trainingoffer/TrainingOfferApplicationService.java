@@ -20,7 +20,7 @@ public class TrainingOfferApplicationService {
         // tłumaczenie 0..*
         TrainingDefinitionId trainingDefinitionId = new TrainingDefinitionId(command.trainingDefinitionId());
         Price price = Price.from(command.price());
-        Period period = new Period(command.startDate(), command.endDate());
+        Period period = Period.from(command.startDate(), command.endDate());
 
         // delegacje do domeny = 1
         TrainingOffer trainingOffer = new TrainingOffer(trainingDefinitionId, price, period);
