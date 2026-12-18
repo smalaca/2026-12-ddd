@@ -1,6 +1,7 @@
 package com.smalaca.trainingcenter.opentrainings.domain.trainingoffer;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 // value object
 public class Period {
@@ -22,5 +23,9 @@ public class Period {
         }
 
         return new Period(startDate, endDate);
+    }
+
+    public boolean daysNotEqualTo(int days) {
+        return ChronoUnit.DAYS.between(startDate, endDate) != days;
     }
 }

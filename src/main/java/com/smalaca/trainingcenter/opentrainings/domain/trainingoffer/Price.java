@@ -20,4 +20,12 @@ public class Price {
 
         throw new PriceException(price);
     }
+
+    Price times(int amount) {
+        return new Price(price.multiply(BigDecimal.valueOf(amount)));
+    }
+
+    boolean isGreaterThan(Price price) {
+        return this.price.compareTo(price.price) > 0;
+    }
 }

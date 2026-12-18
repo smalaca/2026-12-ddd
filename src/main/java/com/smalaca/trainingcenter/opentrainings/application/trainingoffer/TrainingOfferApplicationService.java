@@ -10,10 +10,12 @@ import java.util.UUID;
 public class TrainingOfferApplicationService {
     private final TrainingOfferRepository trainingOfferRepository;
     private final PurchaseOfferRepository purchaseOfferRepository;
+    private final TrainingOfferFactory trainingOfferFactory;
 
-    public TrainingOfferApplicationService(TrainingOfferRepository trainingOfferRepository, PurchaseOfferRepository purchaseOfferRepository) {
+    public TrainingOfferApplicationService(TrainingOfferRepository trainingOfferRepository, PurchaseOfferRepository purchaseOfferRepository, TrainingOfferFactory trainingOfferFactory) {
         this.trainingOfferRepository = trainingOfferRepository;
         this.purchaseOfferRepository = purchaseOfferRepository;
+        this.trainingOfferFactory = trainingOfferFactory;
     }
 
     public void addTrainingOffer(AddTrainingOfferCommand command) {
@@ -23,7 +25,7 @@ public class TrainingOfferApplicationService {
         Period period = Period.from(command.startDate(), command.endDate());
 
         // delegacje do domeny = 1
-        TrainingOffer trainingOffer = new TrainingOffer(trainingDefinitionId, price, period);
+        TrainingOffer trainingOffer = trainingOfferFactory.create(trainingDefinitionId, price, period);
 
         // zapis 1..* - zapis może oznaczać bazę danych, ale również opublikowanie zdarzenia
         trainingOfferRepository.save(trainingOffer);
