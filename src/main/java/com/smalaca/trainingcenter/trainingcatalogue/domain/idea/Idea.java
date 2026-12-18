@@ -1,5 +1,6 @@
 package com.smalaca.trainingcenter.trainingcatalogue.domain.idea;
 
+import com.smalaca.trainingcenter.trainingcatalogue.domain.draft.Draft;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -16,6 +17,7 @@ public class Idea {
     private String title;
     private String content;
     private TrainerId trainerId;
+    private boolean isAccepted;
 
     public Idea(IdeaCode ideaCode, String title, String content, TrainerId trainerId) {
         this.ideaCode = ideaCode;
@@ -26,5 +28,11 @@ public class Idea {
 
     public UUID getId() {
         return id.getId();
+    }
+
+    // factory
+    public Draft accept() {
+        isAccepted = true;
+        return Draft.create(title, content, trainerId);
     }
 }

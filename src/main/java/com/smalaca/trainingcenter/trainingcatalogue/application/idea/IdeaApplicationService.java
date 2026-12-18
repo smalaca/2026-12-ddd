@@ -1,18 +1,19 @@
 package com.smalaca.trainingcenter.trainingcatalogue.application.idea;
 
-import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.Idea;
-import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.IdeaCode;
-import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.IdeaRepository;
-import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.TrainerId;
+import com.smalaca.trainingcenter.trainingcatalogue.domain.draft.Draft;
+import com.smalaca.trainingcenter.trainingcatalogue.domain.draft.DraftRepository;
+import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.*;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
 public class IdeaApplicationService {
     private final IdeaRepository ideaRepository;
+    private final DraftRepository draftRepository;
 
-    public IdeaApplicationService(IdeaRepository ideaRepository) {
+    public IdeaApplicationService(IdeaRepository ideaRepository, DraftRepository draftRepository) {
         this.ideaRepository = ideaRepository;
+        this.draftRepository = draftRepository;
     }
 
     @Transactional
@@ -26,5 +27,19 @@ public class IdeaApplicationService {
 
         // zapis 1..* - zapis może oznaczać bazę danych, ale również opublikowanie zdarzenia
         return ideaRepository.save(idea);
+    }
+
+    public void accept(UUID ideaId) {
+        // tłumaczenie 0..*
+        IdeaId ideaIdVO = new IdeaId(ideaId);
+        Idea idea = ideaRepository.findById(ideaIdVO);
+
+        // delegacje do domeny = 1
+        Draft draft = idea.accept();
+//        Draft draft = new Draft(idea.getTitle(), idea.getContent()); NIE - bo narusza enkapsulację
+
+        // zapis 1..*
+        ideaRepository.save(idea);
+        draftRepository.save(draft);
     }
 }
