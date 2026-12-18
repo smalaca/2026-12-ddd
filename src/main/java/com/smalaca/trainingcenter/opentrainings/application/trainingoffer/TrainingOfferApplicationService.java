@@ -50,7 +50,7 @@ public class TrainingOfferApplicationService {
         TrainingOfferId trainingOfferIdVO = new TrainingOfferId(trainingOfferId);
         TrainingOffer trainingOffer = trainingOfferRepository.findById(trainingOfferIdVO);
 
-        PurchaseOffer purchaseOffer = new PurchaseOffer();
+        PurchaseOffer purchaseOffer = trainingOffer.registerParticipation();
 
         purchaseOfferRepository.save(purchaseOffer);
     }

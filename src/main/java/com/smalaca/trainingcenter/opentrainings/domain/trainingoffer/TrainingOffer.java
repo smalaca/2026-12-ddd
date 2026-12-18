@@ -1,5 +1,7 @@
 package com.smalaca.trainingcenter.opentrainings.domain.trainingoffer;
 
+import com.smalaca.trainingcenter.opentrainings.domain.purchaseoffer.PurchaseOffer;
+
 // aggregate root
 public class TrainingOffer {
     private TrainingOfferId trainingOfferId;
@@ -19,5 +21,10 @@ public class TrainingOffer {
 
     public void confirm() {
 
+    }
+
+    // factory
+    public PurchaseOffer registerParticipation() {
+        return new PurchaseOffer(trainingOfferId, price);
     }
 }
