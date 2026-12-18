@@ -12,7 +12,7 @@ import java.util.UUID;
 @Table(name = "ideas")
 public class Idea {
     @Id
-    private IdeaId id;
+    private IdeaId ideaId;
     private IdeaCode ideaCode;
     private String title;
     private String content;
@@ -27,12 +27,12 @@ public class Idea {
     }
 
     public UUID getId() {
-        return id.getId();
+        return ideaId.getId();
     }
 
     // factory
     public Draft accept() {
         isAccepted = true;
-        return Draft.create(title, content, trainerId);
+        return Draft.create(ideaId, title, content, trainerId);
     }
 }
