@@ -1,4 +1,4 @@
-package com.smalaca.trainingcenter.trainingcatalogue.domain.idea;
+package com.smalaca.trainingcenter.trainingcatalogue.domain.trainerid;
 
 import java.util.UUID;
 

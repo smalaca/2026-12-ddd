@@ -1,5 +1,7 @@
 package com.smalaca.trainingcenter.trainingcatalogue.domain.idea;
 
+import com.smalaca.trainingcenter.trainingcatalogue.domain.trainerid.TrainerId;
+
 import java.util.UUID;
 
 // value object

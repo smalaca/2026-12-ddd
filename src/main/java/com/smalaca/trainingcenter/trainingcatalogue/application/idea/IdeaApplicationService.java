@@ -3,6 +3,7 @@ package com.smalaca.trainingcenter.trainingcatalogue.application.idea;
 import com.smalaca.trainingcenter.trainingcatalogue.domain.draft.Draft;
 import com.smalaca.trainingcenter.trainingcatalogue.domain.draft.DraftRepository;
 import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.*;
+import com.smalaca.trainingcenter.trainingcatalogue.domain.trainerid.TrainerId;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;

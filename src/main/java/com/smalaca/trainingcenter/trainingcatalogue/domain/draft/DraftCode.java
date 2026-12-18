@@ -1,6 +1,6 @@
 package com.smalaca.trainingcenter.trainingcatalogue.domain.draft;
 
-import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.TrainerId;
+import com.smalaca.trainingcenter.trainingcatalogue.domain.trainerid.TrainerId;
 
 import java.util.UUID;
 

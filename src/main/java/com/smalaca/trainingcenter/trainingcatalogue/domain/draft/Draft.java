@@ -1,7 +1,7 @@
 package com.smalaca.trainingcenter.trainingcatalogue.domain.draft;
 
 import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.IdeaId;
-import com.smalaca.trainingcenter.trainingcatalogue.domain.idea.TrainerId;
+import com.smalaca.trainingcenter.trainingcatalogue.domain.trainerid.TrainerId;
 
 // aggregate root
 public class Draft {
